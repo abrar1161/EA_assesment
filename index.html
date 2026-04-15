@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منهجية تقييم طلبات الحلول التقنية — البنية المؤسسية</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --gold: #c9a84c;
+    --gold-light: #f0d98a;
+    --cream: #f8f4ec;
+    --steel: #2d3561;
+    --slate: #5c6bc0;
+    --muted: #8c8fa8;
+    --success: #2e7d5e;
+    --warning: #c97a2e;
+    --danger: #b5342b;
+    --surface: #ffffff;
+    --border: #e2ddd4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .header {
+    background: var(--ink);
+    color: white;
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  }
+  .header-inner { max-width: 860px; margin: 0 auto; }
+  .header-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold-light);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.75rem;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+  }
+  .header p {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+    font-weight: 300;
+  }
+
+  /* Principles Bar */
+  .principles-bar {
+    background: var(--steel);
+    padding: 1.1rem 2rem;
+  }
+  .principles-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .principles-label {
+    color: var(--gold-light);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .principle-tag {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.85);
+    font-size: 0.75rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 20px;
+  }
+
+  /* Main content */
+  .main { max-width: 860px; margin: 0 auto; padding: 2rem; }
+
+  /* Phase nav */
+  .phase-nav {
+    display: flex;
+    gap: 0;
+    margin-bottom: 2.5rem;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: white;
+  }
+  .phase-btn {
+    flex: 1;
+    padding: 0.85rem 0.5rem;
+    border: none;
+    background: white;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    position: relative;
+  }
+  .phase-btn:last-child { border-left: none; }
+  .phase-btn .phase-num {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .phase-btn.active {
+    background: var(--ink);
+    color: white;
+  }
+  .phase-btn.active .phase-num {
+    background: var(--gold);
+    color: var(--ink);
+  }
+  .phase-btn.done { color: var(--success); }
+  .phase-btn.done .phase-num {
+    background: var(--success);
+    color: white;
+  }
+
+  /* Section */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .section-title h2 { font-size: 1.15rem; font-weight: 700; color: var(--ink); }
+  .section-title p { font-size: 0.83rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* Cards */
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.4rem;
+    margin-bottom: 1rem;
+  }
+  .card-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--steel);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .card-title::before {
+    content: '';
+    display: block;
+    width: 3px;
+    height: 14px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+
+  /* Form controls */
+  .field { margin-bottom: 1rem; }
+  .field label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 0.6rem 0.85rem;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 0.83rem;
+    color: var(--ink);
+    background: var(--cream);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--slate);
+    background: white;
+  }
+  .field textarea { resize: vertical; min-height: 80px; }
+
+  /* Score questions */
+  .score-question {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    transition: border-color 0.2s;
+    background: var(--cream);
+  }
+  .score-question.answered { border-color: var(--slate); background: white; }
+  .score-question p {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+  }
+  .score-options {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .score-opt {
+    flex: 1;
+    min-width: 80px;
+    padding: 0.4rem 0.6rem;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.75rem;
+    color: var(--muted);
+    background: white;
+    cursor: pointer;
+    transition: all 0.18s;
+    text-align: center;
+    font-weight: 500;
+  }
+  .score-opt:hover { border-color: var(--slate); color: var(--slate); }
+  .score-opt.selected { background: var(--steel); color: white; border-color: var(--steel); }
+
+  /* Checklist */
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-box {
+    width: 20px; height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    font-size: 0.7rem;
+    color: white;
+  }
+  .check-item.checked .check-box {
+    background: var(--success);
+    border-color: var(--success);
+  }
+  .check-item.checked .check-box::after { content: '✓'; }
+  .check-label { font-size: 0.82rem; color: var(--ink); }
+  .check-label span { color: var(--muted); font-size: 0.75rem; display: block; }
+
+  /* Score meter */
+  .score-meter {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.4rem;
+    margin-bottom: 1rem;
+  }
+  .score-meter-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.75rem;
+  }
+  .score-display {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .score-big {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .score-max {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  .score-bar-outer {
+    background: var(--border);
+    border-radius: 20px;
+    height: 10px;
+    overflow: hidden;
+  }
+  .score-bar-inner {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.5s ease, background 0.3s;
+  }
+
+  /* Decision result */
+  .decision-banner {
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .decision-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    opacity: 0.08;
+  }
+  .decision-banner.d-reuse { background: #e8f5ee; border: 2px solid #2e7d5e; }
+  .decision-banner.d-reuse::before { background: #2e7d5e; }
+  .decision-banner.d-open { background: #fff8e8; border: 2px solid var(--gold); }
+  .decision-banner.d-open::before { background: var(--gold); }
+  .decision-banner.d-buy { background: #e8eeff; border: 2px solid var(--slate); }
+  .decision-banner.d-buy::before { background: var(--slate); }
+  .decision-banner.d-reject { background: #feeae9; border: 2px solid var(--danger); }
+  .decision-banner.d-reject::before { background: var(--danger); }
+
+  .decision-type {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 0.3rem;
+  }
+  .decision-headline {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .decision-desc {
+    font-size: 0.83rem;
+    color: var(--ink);
+    opacity: 0.75;
+    line-height: 1.7;
+  }
+
+  /* Response template */
+  .response-box {
+    background: var(--ink);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .response-box-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  .response-box-label {
+    color: var(--gold-light);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .copy-btn {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.7);
+    font-family: inherit;
+    font-size: 0.72rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .copy-btn:hover { background: rgba(255,255,255,0.18); color: white; }
+  .response-text {
+    color: rgba(255,255,255,0.88);
+    font-size: 0.83rem;
+    line-height: 2;
+    white-space: pre-wrap;
+    direction: rtl;
+  }
+
+  /* Open source catalog */
+  .os-card {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    background: white;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .os-card:hover, .os-card.selected { border-color: var(--slate); }
+  .os-card.selected { background: #f0f3ff; }
+  .os-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: var(--steel);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .os-name { font-size: 0.85rem; font-weight: 700; color: var(--ink); }
+  .os-category { font-size: 0.72rem; color: var(--gold); font-weight: 600; }
+  .os-desc { font-size: 0.77rem; color: var(--muted); margin-top: 0.2rem; line-height: 1.5; }
+  .os-badge {
+    margin-right: auto;
+    font-size: 0.68rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .os-badge.gov { background: #e8f5ee; color: var(--success); }
+  .os-badge.intl { background: #e8eeff; color: var(--slate); }
+
+  /* Nav buttons */
+  .nav-btns {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-secondary {
+    background: white;
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--ink); }
+  .btn-reset {
+    background: transparent;
+    color: var(--danger);
+    border: 1.5px solid rgba(181,52,43,0.3);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.83rem;
+    cursor: pointer;
+    margin-right: auto;
+  }
+
+  /* Info note */
+  .note {
+    background: #f0f3ff;
+    border-right: 3px solid var(--slate);
+    border-radius: 0 6px 6px 0;
+    padding: 0.75rem 1rem;
+    font-size: 0.8rem;
+    color: var(--steel);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+
+  /* Grid 2 col */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  /* Tags */
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+  .tag {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .tag-blue { background: #e8eeff; color: var(--slate); }
+  .tag-green { background: #e8f5ee; color: var(--success); }
+  .tag-orange { background: #fff0e0; color: var(--warning); }
+
+  /* Step indicator inside section */
+  .step-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+  }
+  .step-indicator span { color: var(--gold); font-size: 1rem; }
+
+  /* Conditions grid */
+  .conditions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .condition-item {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 0.85rem;
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+  .cond-icon { font-size: 1.1rem; flex-shrink: 0; }
+  .cond-text { font-size: 0.78rem; color: var(--ink); line-height: 1.5; font-weight: 500; }
+  .cond-sub { font-size: 0.72rem; color: var(--muted); font-weight: 400; }
+
+  @media (max-width: 600px) {
+    .conditions-grid { grid-template-columns: 1fr; }
+    .phase-btn { font-size: 0.68rem; padding: 0.65rem 0.3rem; }
+    .score-big { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-badge">🏛 Enterprise Architecture · البنية المؤسسية</div>
+    <h1>منهجية تقييم طلبات الحلول التقنية</h1>
+    <p>أداة اتخاذ قرار معتمدة على مبادئ البنية المؤسسية — TOGAF · NDMO · هيئة الحكومة الرقمية</p>
+  </div>
+</div>
+
+<div class="principles-bar">
+  <div class="principles-inner">
+    <div class="principles-label">مبادئ EA:</div>
+    <div class="principle-tag">إعادة الاستخدام أولاً</div>
+    <div class="principle-tag">التوحيد المؤسسي</div>
+    <div class="principle-tag">الحد من الازدواجية</div>
+    <div class="principle-tag">الموائمة الاستراتيجية</div>
+    <div class="principle-tag">الأمن بالتصميم</div>
+    <div class="principle-tag">تكامل البيانات</div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- Phase Navigation -->
+  <nav class="phase-nav">
+    <button class="phase-btn active" onclick="goToPhase(1)" id="btn1">
+      <div class="phase-num">١</div>
+      بيانات الطلب
+    </button>
+    <button class="phase-btn" onclick="goToPhase(2)" id="btn2">
+      <div class="phase-num">٢</div>
+      التحقق الأولي
+    </button>
+    <button class="phase-btn" onclick="goToPhase(3)" id="btn3">
+      <div class="phase-num">٣</div>
+      التقييم الفني
+    </button>
+    <button class="phase-btn" onclick="goToPhase(4)" id="btn4">
+      <div class="phase-num">٤</div>
+      المصادر المفتوحة
+    </button>
+    <button class="phase-btn" onclick="goToPhase(5)" id="btn5">
+      <div class="phase-num">٥</div>
+      القرار والرد
+    </button>
+  </nav>
+
+  <!-- PHASE 1: Request Info -->
+  <div class="section active" id="phase1">
+    <div class="section-header">
+      <div class="section-icon" style="background:#f0f3ff;">📋</div>
+      <div class="section-title">
+        <h2>بيانات الطلب الوارد</h2>
+        <p>المرحلة الأولى — استقبال وتوثيق الطلب</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">معلومات الطلب</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>رقم الطلب / المرجع</label>
+          <input type="text" id="reqNum" placeholder="مثال: EA-2025-042">
+        </div>
+        <div class="field">
+          <label>الجهة / الإدارة الطالبة</label>
+          <input type="text" id="reqDept" placeholder="مثال: إدارة نظم المعلومات">
+        </div>
+      </div>
+      <div class="field">
+        <label>اسم الحل / النظام المطلوب</label>
+        <input type="text" id="reqName" placeholder="مثال: نظام إدارة طلبات الخدمة">
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label>الغرض من الطلب</label>
+          <select id="reqPurpose">
+            <option value="">اختر...</option>
+            <option>نظام جديد كلياً</option>
+            <option>تحديث نظام قائم</option>
+            <option>تكامل بين أنظمة</option>
+            <option>تطبيق جوال</option>
+            <option>منصة بيانات / تقارير</option>
+            <option>أتمتة عمليات</option>
+            <option>بنية تحتية / أمن</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>النطاق التقني المقترح</label>
+          <select id="reqDomain">
+            <option value="">اختر...</option>
+            <option>ERP / الموارد والمالية</option>
+            <option>CRM / خدمة العملاء</option>
+            <option>GIS / المعلومات الجغرافية</option>
+            <option>HRMS / الموارد البشرية</option>
+            <option>Document Management</option>
+            <option>SCADA / التحكم الصناعي</option>
+            <option>BI / التقارير والتحليل</option>
+            <option>Cybersecurity</option>
+            <option>أخرى</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>وصف موجز للحاجة / المشكلة</label>
+        <textarea id="reqDesc" placeholder="صف المشكلة أو الحاجة التي يحلها هذا النظام..."></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">الجدول الزمني والتكلفة المقدرة</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>التكلفة التقديرية (ريال)</label>
+          <input type="number" id="reqCost" placeholder="0">
+        </div>
+        <div class="field">
+          <label>الأولوية / الإلحاح</label>
+          <select id="reqUrgency">
+            <option value="">اختر...</option>
+            <option value="high">عالية — مطلوب خلال ٣٠ يوم</option>
+            <option value="med">متوسطة — خلال ٣ أشهر</option>
+            <option value="low">منخفضة — ضمن خطة سنوية</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn-primary" onclick="goToPhase(2)">التحقق الأولي ←</button>
+    </div>
+  </div>
+
+  <!-- PHASE 2: Initial Checks -->
+  <div class="section" id="phase2">
+    <div class="section-header">
+      <div class="section-icon" style="background:#e8f5ee;">🔍</div>
+      <div class="section-title">
+        <h2>التحقق الأولي — فلاتر البنية المؤسسية</h2>
+        <p>مرحلة الـ Fit/Gap — هل يتوافق الطلب مع المبادئ المؤسسية؟</p>
+      </div>
+    </div>
+
+    <div class="note">
+      ✦ هذه المرحلة تُطبق <strong>مبدأ إعادة الاستخدام أولاً</strong> — قبل أي قرار شراء يجب التأكد من عدم وجود نظام قائم يؤدي نفس الغرض.
+    </div>
+
+    <div class="card">
+      <div class="card-title">قائمة التحقق الأولي</div>
+
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-label">
+          يوجد نظام قائم مسجل في سجل الأصول التقنية يمكن توسيعه
+          <span>تحقق من Application Portfolio / Enterprise Architecture Repository</span>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-label">
+          الطلب ضمن محاور التحول الرقمي للمؤسسة
+          <span>موائمة مع الخطة الاستراتيجية / رؤية 2030</span>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-label">
+          لا يوجد تكرار مع نظام آخر في نفس النطاق الوظيفي
+          <span>فحص Application Landscape Map</span>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-label">
+          الحل يتوافق مع معايير الأمن والسيادة الرقمية (NDMO / NCA)
+          <span>تصنيف البيانات، المتطلبات الأمنية، تخزين البيانات محلياً</span>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-label">
+          يمكن تحقيق التكامل مع الأنظمة الحالية (SAP / Middleware / APIs)
+          <span>فحص معايير التكامل المؤسسية</span>
+        </div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <div class="check-label">
+          الطلب مدعوم بتوصيف واضح للمتطلبات الوظيفية
+          <span>Business Requirements Document أو ما يعادله</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">شروط الرفض المباشر</div>
+      <div class="conditions-grid">
+        <div class="condition-item">
+          <div class="cond-icon">⛔</div>
+          <div>
+            <div class="cond-text">تكرار كامل مع نظام قائم</div>
+            <div class="cond-sub">يُرفض الطلب ويُحال لتحسين النظام الحالي</div>
+          </div>
+        </div>
+        <div class="condition-item">
+          <div class="cond-icon">⛔</div>
+          <div>
+            <div class="cond-text">تعارض مع سياسة السيادة الرقمية</div>
+            <div class="cond-sub">بيانات حساسة خارج المملكة أو لدى طرف ثالث</div>
+          </div>
+        </div>
+        <div class="condition-item">
+          <div class="cond-icon">⛔</div>
+          <div>
+            <div class="cond-text">غياب متطلبات وظيفية واضحة</div>
+            <div class="cond-sub">يُعاد للجهة لاستكمال توثيق المتطلبات</div>
+          </div>
+        </div>
+        <div class="condition-item">
+          <div class="cond-icon">⛔</div>
+          <div>
+            <div class="cond-text">خارج نطاق الخطة الاستراتيجية</div>
+            <div class="cond-sub">يُؤجل لدورة التخطيط القادمة</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn-secondary" onclick="goToPhase(1)">→ السابق</button>
+      <button class="btn-primary" onclick="goToPhase(3)">التقييم الفني ←</button>
+    </div>
+  </div>
+
+  <!-- PHASE 3: Technical Scoring -->
+  <div class="section" id="phase3">
+    <div class="section-header">
+      <div class="section-icon" style="background:#fff0e0;">⚖️</div>
+      <div class="section-title">
+        <h2>التقييم الفني المُرجَّح</h2>
+        <p>نموذج النقاط المعتمد على مبادئ EA — الحد الأدنى للموافقة: ٦٠٪</p>
+      </div>
+    </div>
+
+    <div id="scoreMeters"></div>
+
+    <div class="card" id="questionsCard">
+      <div class="card-title">أسئلة التقييم — ٨ محاور</div>
+      <div id="scoreQuestions"></div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn-secondary" onclick="goToPhase(2)">→ السابق</button>
+      <button class="btn-primary" onclick="goToPhase(4)">مصادر مفتوحة ←</button>
+    </div>
+  </div>
+
+  <!-- PHASE 4: Open Source -->
+  <div class="section" id="phase4">
+    <div class="section-header">
+      <div class="section-icon" style="background:#f5e8ff;">🔓</div>
+      <div class="section-title">
+        <h2>مستودع الحلول مفتوحة المصدر</h2>
+        <p>المنتجات المسجلة رسمياً على منصة هيئة الحكومة الرقمية — oss.dga.gov.sa</p>
+      </div>
+    </div>
+
+    <div class="note">
+      ✦ جميع الحلول أدناه مسجلة رسمياً في <strong>منصة هيئة الحكومة الرقمية للبرمجيات الحكومية</strong> (oss.dga.gov.sa) — يُفضَّل اعتماد هذه الحلول قبل الشراء التجاري وفق قرار مجلس الوزراء رقم (14).
+    </div>
+
+    <div class="card">
+      <div class="card-title">اختر نطاق الحل لعرض الخيارات المتاحة</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>تصفية حسب الفئة</label>
+          <select id="osFilter" onchange="filterOS()">
+            <option value="all">جميع الفئات</option>
+            <option value="erp">أنظمة المؤسسات / ERP</option>
+            <option value="collab">التعاون والتواصل الداخلي</option>
+            <option value="dev">أدوات التطوير وDevOps</option>
+            <option value="bi">البيانات والتحليل</option>
+            <option value="sec">الأمن والهوية</option>
+            <option value="infra">البنية التحتية والسحابة</option>
+            <option value="doc">إدارة الوثائق والمحتوى</option>
+            <option value="pm">إدارة المشاريع والعمليات</option>
+            <option value="ea">البنية المؤسسية</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>بحث باسم المنتج</label>
+          <input type="text" id="osSearch" placeholder="اكتب اسم الحل..." oninput="filterOS()">
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem">
+        <span id="osCount" style="font-size:0.78rem;color:var(--muted)"></span>
+        <a href="https://oss.dga.gov.sa/ar/products?types=os%2Cgos" target="_blank" style="font-size:0.78rem;color:var(--slate);text-decoration:none;font-weight:600">عرض المنصة الكاملة ↗</a>
+      </div>
+      <div id="osListContainer"></div>
+    </div>
+
+    <div class="nav-btns">
+      <button class="btn-secondary" onclick="goToPhase(3)">→ السابق</button>
+      <button class="btn-primary" onclick="goToPhase(5)">إنشاء القرار ←</button>
+    </div>
+  </div>
+
+  <!-- PHASE 5: Decision & Response -->
+  <div class="section" id="phase5">
+    <div class="section-header">
+      <div class="section-icon" style="background:#ffeee8;">📤</div>
+      <div class="section-title">
+        <h2>القرار المعتمد ومسودة الرد الرسمي</h2>
+        <p>مبني على نتائج التقييم ومبادئ البنية المؤسسية</p>
+      </div>
+    </div>
+
+    <div id="decisionResult"></div>
+    <div id="responseTemplate"></div>
+
+    <div class="nav-btns">
+      <button class="btn-reset" onclick="resetAll()">🔄 طلب جديد</button>
+      <button class="btn-secondary" onclick="goToPhase(4)">→ السابق</button>
+      <button class="btn-primary" onclick="copyResponse()">📋 نسخ الرد</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ─── DATA ─────────────────────────────────────────────────────────────────────
+
+const questions = [
+  {
+    id: 'q1', weight: 15,
+    text: 'مدى توافق الحل مع خريطة الأنظمة المؤسسية الحالية (Application Landscape)',
+    opts: [
+      { label: 'تكامل كامل', score: 4 },
+      { label: 'تكامل جزئي', score: 3 },
+      { label: 'تكامل محدود', score: 2 },
+      { label: 'لا يتوافق', score: 0 }
+    ]
+  },
+  {
+    id: 'q2', weight: 15,
+    text: 'الامتثال لمعايير الأمن والخصوصية (NCA · NDMO · سياسة البيانات)',
+    opts: [
+      { label: 'امتثال تام', score: 4 },
+      { label: 'يحتاج تعديلات بسيطة', score: 3 },
+      { label: 'يحتاج تعديلات جوهرية', score: 1 },
+      { label: 'لا يمتثل', score: 0 }
+    ]
+  },
+  {
+    id: 'q3', weight: 12,
+    text: 'قابلية التوسع والاستدامة التقنية (Scalability & Maintainability)',
+    opts: [
+      { label: 'ممتازة', score: 4 },
+      { label: 'جيدة', score: 3 },
+      { label: 'محدودة', score: 2 },
+      { label: 'ضعيفة', score: 0 }
+    ]
+  },
+  {
+    id: 'q4', weight: 12,
+    text: 'الموائمة مع معايير التكامل المؤسسي (APIs / Middleware / SOA)',
+    opts: [
+      { label: 'APIs معتمدة ومفتوحة', score: 4 },
+      { label: 'يدعم التكامل بتخصيص', score: 3 },
+      { label: 'تكامل محدود', score: 2 },
+      { label: 'نظام مغلق', score: 0 }
+    ]
+  },
+  {
+    id: 'q5', weight: 12,
+    text: 'الجدوى الاقتصادية (TCO) مقارنة بالبدائل المتاحة',
+    opts: [
+      { label: 'أدنى TCO / مفتوح المصدر', score: 4 },
+      { label: 'TCO معقول', score: 3 },
+      { label: 'TCO مرتفع نسبياً', score: 2 },
+      { label: 'TCO مرتفع جداً', score: 1 }
+    ]
+  },
+  {
+    id: 'q6', weight: 12,
+    text: 'مدى توافر الكفاءات الداخلية لتشغيل وصيانة الحل',
+    opts: [
+      { label: 'كفاءات متوفرة بالكامل', score: 4 },
+      { label: 'تحتاج تأهيل بسيط', score: 3 },
+      { label: 'تحتاج تأهيل مكثف', score: 2 },
+      { label: 'نقص حاد في الكفاءات', score: 1 }
+    ]
+  },
+  {
+    id: 'q7', weight: 11,
+    text: 'إمكانية الحوكمة والتدقيق (Auditability & Governance)',
+    opts: [
+      { label: 'قدرات حوكمة كاملة', score: 4 },
+      { label: 'حوكمة أساسية', score: 3 },
+      { label: 'حوكمة محدودة', score: 2 },
+      { label: 'لا توجد', score: 0 }
+    ]
+  },
+  {
+    id: 'q8', weight: 11,
+    text: 'هل يوجد حل مفتوح المصدر معتمد يؤدي نفس الغرض؟',
+    opts: [
+      { label: 'يوجد ومجرَّب محلياً', score: 4 },
+      { label: 'يوجد دولياً', score: 3 },
+      { label: 'يوجد بقدرات محدودة', score: 2 },
+      { label: 'لا يوجد', score: 1 }
+    ]
+  }
+];
+
+const osData = [
+  // ── أنظمة المؤسسات / ERP ──────────────────────────────────────────────
+  { cat: 'erp', type: 'os',  name: 'Odoo',         url: 'https://oss.dga.gov.sa/ar/products', desc: 'نظام ERP مفتوح المصدر شامل: مالية، مخزون، مشتريات، موارد بشرية، CRM. مسجل في منصة الهيئة.' },
+  { cat: 'erp', type: 'os',  name: 'ERPNext',       url: 'https://oss.dga.gov.sa/ar/products', desc: 'منصة ERP مفتوحة مبنية على Python/MariaDB، مثالية للجهات الحكومية، رخصة GPL.' },
+  { cat: 'erp', type: 'gos', name: 'A\'mali Platform', url: 'https://oss.dga.gov.sa/ar/products/dga-ac402-my-business-platform-for-office-management', desc: 'منصة "أعمالي" الحكومية لإدارة المكاتب والأعمال — برمجية حكومية مفتوحة المصدر من الهيئة.' },
+
+  // ── التعاون والتواصل ──────────────────────────────────────────────────
+  { cat: 'collab', type: 'os',  name: 'Nextcloud',      url: 'https://oss.dga.gov.sa/ar/products', desc: 'منصة مشاركة ملفات وتعاون وفيديو مؤتمرات داخل بيئة الجهة. مستضاف محلياً بدون سحابة خارجية.' },
+  { cat: 'collab', type: 'os',  name: 'Mattermost',     url: 'https://oss.dga.gov.sa/ar/products', desc: 'منصة تواصل داخلي آمنة ومفتوحة، بديل Slack و Teams للجهات الحكومية. مسجل على المنصة.' },
+  { cat: 'collab', type: 'os',  name: 'ownCloud',       url: 'https://oss.dga.gov.sa/ar/products', desc: 'مشاركة وإدارة ملفات مشابهة لـ Dropbox، مستضاف محلياً مع صلاحيات كاملة للجهة.' },
+  { cat: 'collab', type: 'gos', name: 'InternalPortal', url: 'https://oss.dga.gov.sa/ar/products/dga-ac025-internalportal', desc: 'بوابة داخلية حكومية مفتوحة المصدر لإدارة المحتوى الداخلي والتواصل التنظيمي.' },
+  { cat: 'collab', type: 'gos', name: 'منصة الاجتماعات مع Zoom', url: 'https://oss.dga.gov.sa/ar/products', desc: 'نظام إدارة اجتماعات حكومي مفتوح المصدر مع تكامل Zoom، يشمل جداول الأعمال والمحاضر.' },
+
+  // ── أدوات التطوير وDevOps ─────────────────────────────────────────────
+  { cat: 'dev', type: 'os',  name: 'GitLab',         url: 'https://oss.dga.gov.sa/ar/products', desc: 'منصة DevOps متكاملة: إدارة مستودعات Git، CI/CD، تتبع المشكلات. مسجل على منصة الهيئة.' },
+  { cat: 'dev', type: 'os',  name: 'Visual Studio Code', url: 'https://oss.dga.gov.sa/ar/products', desc: 'محرر أكواد مفتوح المصدر من Microsoft، مسجل رسمياً في منصة الهيئة.' },
+  { cat: 'dev', type: 'gos', name: 'Esnad',          url: 'https://oss.dga.gov.sa/ar/products/dga-ac014-esnad', desc: 'برمجية "إسناد" الحكومية لإدارة المهام وسير العمل وتفويض الصلاحيات مع تقارير تحليلية.' },
+  { cat: 'dev', type: 'gos', name: 'URL Shortening System', url: 'https://oss.dga.gov.sa/ar/products', desc: 'نظام حكومي لاختصار الروابط وتتبع النقرات، مفتوح المصدر.' },
+  { cat: 'dev', type: 'gos', name: 'Gregorian-Hijri Converter', url: 'https://oss.dga.gov.sa/ar/products', desc: 'نظام تحويل دقيق بين التقويمين الميلادي والهجري وفق المعايير المعتمدة.' },
+  { cat: 'dev', type: 'gos', name: 'Language Management System', url: 'https://oss.dga.gov.sa/ar/products', desc: 'نظام إدارة لغات التطبيقات يدعم التعددية اللغوية ويسرّع تطوير التطبيقات متعددة اللغات.' },
+
+  // ── البيانات والتحليل ─────────────────────────────────────────────────
+  { cat: 'bi', type: 'os',  name: 'Apache Superset', url: 'https://oss.dga.gov.sa/ar/products', desc: 'منصة BI وتصور بيانات تفاعلية متقدمة، مسجلة على منصة الهيئة. تدعم مصادر بيانات متعددة.' },
+  { cat: 'bi', type: 'os',  name: 'Apache NiFi',     url: 'https://oss.dga.gov.sa/ar/products', desc: 'أتمتة تدفق البيانات بين الأنظمة، مسجل على منصة الهيئة. يدعم ETL وتكامل البيانات.' },
+  { cat: 'bi', type: 'gos', name: 'Images Similarity Engine', url: 'https://oss.dga.gov.sa/ar/products', desc: 'محرك حكومي للكشف عن تشابه الصور باستخدام OpenCV وSuper Point لمعالجة قواعد البيانات المرئية.' },
+
+  // ── الأمن والهوية ──────────────────────────────────────────────────────
+  { cat: 'sec', type: 'os',  name: 'Keycloak',       url: 'https://oss.dga.gov.sa/ar/products', desc: 'إدارة الهوية والوصول (IAM): SSO، OAuth2، OpenID، LDAP. مسجل على منصة الهيئة.' },
+  { cat: 'sec', type: 'os',  name: 'Wazuh',          url: 'https://oss.dga.gov.sa/ar/products', desc: 'منصة SIEM مفتوحة للرصد الأمني، الكشف عن التهديدات، والاستجابة للحوادث.' },
+  { cat: 'sec', type: 'os',  name: 'EJBCA',          url: 'https://oss.dga.gov.sa/ar/products', desc: 'نظام Certificate Authority (CA) لإصدار الشهادات الرقمية والتوقيع الإلكتروني، رخصة LGPLv2.' },
+  { cat: 'sec', type: 'os',  name: 'NG Firewall',    url: 'https://oss.dga.gov.sa/ar/products', desc: 'جدار حماية مفتوح المصدر مع لوحة تحكم ويب، مسجل على منصة الهيئة.' },
+
+  // ── البنية التحتية والسحابة ────────────────────────────────────────────
+  { cat: 'infra', type: 'os', name: 'Kubernetes',    url: 'https://oss.dga.gov.sa/ar/products', desc: 'نظام تنسيق الحاويات الأشهر عالمياً لنشر التطبيقات وتوسيعها. مسجل على منصة الهيئة.' },
+  { cat: 'infra', type: 'os', name: 'OpenStack',     url: 'https://oss.dga.gov.sa/ar/products', desc: 'منصة حوسبة سحابية مفتوحة (IaaS) للسحابات الخاصة والعامة. مسجل على منصة الهيئة.' },
+  { cat: 'infra', type: 'os', name: 'OSCM',          url: 'https://oss.dga.gov.sa/ar/products', desc: 'Open Service Catalog Manager — إدارة كتالوج الخدمات السحابية، يتكامل مع OpenStack وAWS وAzure.' },
+  { cat: 'infra', type: 'os', name: 'Pacemaker',     url: 'https://oss.dga.gov.sa/ar/products', desc: 'إدارة موارد الـ High Availability في مجموعات الخوادم، مسجل على منصة الهيئة.' },
+
+  // ── إدارة الوثائق والمحتوى ────────────────────────────────────────────
+  { cat: 'doc', type: 'os',  name: 'Alfresco',       url: 'https://oss.dga.gov.sa/ar/products', desc: 'منظومة إدارة وثائق ومحتوى مؤسسي (ECM)، تدعم CMIS، سير العمل، والأرشفة الإلكترونية.' },
+  { cat: 'doc', type: 'gos', name: 'كود المنصات',    url: 'https://oss.dga.gov.sa/ar/products/dga-ac319-national-design-system', desc: 'نظام التصميم الوطني الحكومي مفتوح المصدر — يوحّد الهوية البصرية للمنصات الحكومية الرقمية.' },
+
+  // ── إدارة المشاريع والعمليات ──────────────────────────────────────────
+  { cat: 'pm', type: 'gos', name: 'Job Portal',      url: 'https://oss.dga.gov.sa/ar/products', desc: 'بوابة وظائف حكومية مفتوحة المصدر لإدارة الإعلانات، استقبال الطلبات، وتصفية المتقدمين.' },
+  { cat: 'pm', type: 'gos', name: 'Innovation Initiative', url: 'https://oss.dga.gov.sa/ar/products', desc: 'منصة حكومية لجمع مقترحات الموظفين الإبداعية وتحويلها لمشاريع تطوير فعلية.' },
+
+  // ── البنية المؤسسية ────────────────────────────────────────────────────
+  { cat: 'ea', type: 'os',  name: 'Essential EA',    url: 'https://oss.dga.gov.sa/ar/products/ae7ab1a815d3461ead3c99430d7902aa', desc: 'أداة نمذجة وإدارة البنية المؤسسية مفتوحة المصدر — تتيح تحليل العمليات والتطبيقات والبيانات والتقنية في منصة واحدة. مسجل على منصة الهيئة.' },
+
+  // ── التعلم والتدريب ────────────────────────────────────────────────────
+  { cat: 'collab', type: 'os', name: 'Canvas LMS',   url: 'https://oss.dga.gov.sa/ar/products', desc: 'نظام إدارة التعلم الإلكتروني مفتوح المصدر، مسجل على منصة الهيئة. يستخدم في الجامعات والجهات.' },
+  { cat: 'collab', type: 'os', name: 'Sakai',        url: 'https://oss.dga.gov.sa/ar/products', desc: 'منصة تعليمية وبحثية مفتوحة المصدر (LMS/VLE)، مسجلة على منصة الهيئة.' },
+];
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+
+let scores = {};
+let selectedOS = [];
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+
+function init() {
+  buildScoreQuestions();
+  filterOS();
+}
+
+function buildScoreQuestions() {
+  const container = document.getElementById('scoreQuestions');
+  const meterContainer = document.getElementById('scoreMeters');
+
+  // Meter card
+  meterContainer.innerHTML = `
+    <div class="score-meter">
+      <div class="score-meter-title">النتيجة الإجمالية</div>
+      <div class="score-display">
+        <div class="score-big" id="totalScoreDisplay">—</div>
+        <div class="score-max">/ ١٠٠</div>
+      </div>
+      <div class="score-bar-outer">
+        <div class="score-bar-inner" id="scoreBar" style="width:0%;background:var(--border)"></div>
+      </div>
+      <div style="margin-top:0.5rem;font-size:0.78rem;color:var(--muted)" id="scoreHint">أجب على الأسئلة أدناه لحساب النتيجة</div>
+    </div>`;
+
+  container.innerHTML = '';
+  questions.forEach(q => {
+    const div = document.createElement('div');
+    div.className = 'score-question';
+    div.id = 'sq_' + q.id;
+    div.innerHTML = `
+      <p>${q.text} <span style="color:var(--gold);font-size:0.72rem;font-weight:700">(وزن ${q.weight}٪)</span></p>
+      <div class="score-options">
+        ${q.opts.map((o, i) => `
+          <button class="score-opt" onclick="selectScore('${q.id}', ${o.score}, this)">
+            ${o.label}
+          </button>`).join('')}
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+function selectScore(qid, score, btn) {
+  scores[qid] = score;
+  // Update button states
+  const sq = document.getElementById('sq_' + qid);
+  sq.querySelectorAll('.score-opt').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  sq.classList.add('answered');
+  updateScoreMeter();
+}
+
+function updateScoreMeter() {
+  const answered = Object.keys(scores).length;
+  if (answered === 0) return;
+
+  let total = 0;
+  questions.forEach(q => {
+    if (scores[q.id] !== undefined) {
+      total += (scores[q.id] / 4) * q.weight;
+    }
+  });
+
+  // Normalize to answered portion
+  const answeredWeight = questions
+    .filter(q => scores[q.id] !== undefined)
+    .reduce((s, q) => s + q.weight, 0);
+  const normalized = answeredWeight < 100 ? null : Math.round(total);
+
+  const display = document.getElementById('totalScoreDisplay');
+  const bar = document.getElementById('scoreBar');
+  const hint = document.getElementById('scoreHint');
+
+  if (normalized === null) {
+    const partial = Math.round((total / answeredWeight) * 100);
+    display.textContent = `~${partial}`;
+    bar.style.width = partial + '%';
+    bar.style.background = partial >= 60 ? 'var(--success)' : partial >= 40 ? 'var(--warning)' : 'var(--danger)';
+    hint.textContent = `${answered} من ${questions.length} أسئلة — النتيجة تقديرية`;
+  } else {
+    display.textContent = normalized;
+    bar.style.width = normalized + '%';
+    bar.style.background = normalized >= 70 ? 'var(--success)' : normalized >= 55 ? 'var(--warning)' : 'var(--danger)';
+    hint.textContent = normalized >= 70 ? '✓ مؤهل للموافقة' : normalized >= 55 ? '⚠ يحتاج شروطاً' : '✗ يُوصى بالرفض';
+  }
+}
+
+function getCatLabel(cat) {
+  const map = { erp:'أنظمة المؤسسات', collab:'تعاون وتواصل', dev:'تطوير وDevOps', bi:'بيانات وتحليل', sec:'أمن وهوية', infra:'بنية تحتية', doc:'وثائق ومحتوى', pm:'إدارة مشاريع', ea:'بنية مؤسسية' };
+  return map[cat] || cat;
+}
+
+function buildOSList(filtered) {
+  if (filtered === undefined) filtered = osData;
+  const container = document.getElementById('osListContainer');
+  const countEl = document.getElementById('osCount');
+  if (countEl) countEl.textContent = `${filtered.length} حل من أصل ${osData.length} — منصة هيئة الحكومة الرقمية`;
+  if (filtered.length === 0) { container.innerHTML = '<p style="color:var(--muted);font-size:0.85rem;padding:1rem;text-align:center;">لا توجد حلول تطابق البحث</p>'; return; }
+  const typeLabel = { gos: '🇸🇦 برمجية حكومية', os: '🌐 مفتوح المصدر' };
+  const typeCls   = { gos: 'gov', os: 'intl' };
+  const catIcons  = { erp:'📊', collab:'💬', dev:'⚙️', bi:'📈', sec:'🔐', infra:'🖧', doc:'📁', pm:'📋', ea:'🏛' };
+  container.innerHTML = filtered.map((o) => `
+    <div class="os-card ${selectedOS.includes(o.name) ? 'selected' : ''}" onclick="toggleOS('${o.name.replace(/'/g,"\\'")}', this)">
+      <div class="os-icon">${catIcons[o.cat] || '💡'}</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap">
+          <div class="os-name">${o.name}</div>
+          <span class="os-badge ${typeCls[o.type] || 'intl'}">${typeLabel[o.type] || o.type}</span>
+          <span style="font-size:0.7rem;background:var(--cream);color:var(--muted);padding:0.15rem 0.45rem;border-radius:4px;border:1px solid var(--border)">${getCatLabel(o.cat)}</span>
+        </div>
+        <div class="os-desc">${o.desc}</div>
+        <a href="${o.url}" target="_blank" onclick="event.stopPropagation()" style="font-size:0.72rem;color:var(--slate);text-decoration:none;display:inline-block;margin-top:0.35rem;opacity:0.8">عرض في منصة الهيئة ↗</a>
+      </div>
+    </div>`).join('');
+}
+
+function filterOS() {
+  const cat = document.getElementById('osFilter').value;
+  const q = (document.getElementById('osSearch')?.value || '').trim().toLowerCase();
+  let filtered = cat === 'all' ? osData : osData.filter(o => o.cat === cat);
+  if (q) filtered = filtered.filter(o => o.name.toLowerCase().includes(q) || o.desc.includes(q));
+  buildOSList(filtered);
+}
+
+function toggleOS(name, el) {
+  if (selectedOS.includes(name)) {
+    selectedOS = selectedOS.filter(n => n !== name);
+    el.classList.remove('selected');
+  } else {
+    selectedOS.push(name);
+    el.classList.add('selected');
+  }
+}
+
+// ─── NAVIGATION ───────────────────────────────────────────────────────────────
+
+function goToPhase(n) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('phase' + n).classList.add('active');
+
+  document.querySelectorAll('.phase-btn').forEach((btn, i) => {
+    btn.classList.remove('active', 'done');
+    if (i + 1 < n) btn.classList.add('done');
+    if (i + 1 === n) btn.classList.add('active');
+  });
+
+  if (n === 5) buildDecision();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── DECISION ─────────────────────────────────────────────────────────────────
+
+function getFinalScore() {
+  let total = 0;
+  questions.forEach(q => {
+    if (scores[q.id] !== undefined) {
+      total += (scores[q.id] / 4) * q.weight;
+    }
+  });
+  return Math.round(total);
+}
+
+function buildDecision() {
+  const score = getFinalScore();
+  const reqName = document.getElementById('reqName').value || 'النظام المطلوب';
+  const reqDept = document.getElementById('reqDept').value || 'الإدارة الطالبة';
+  const reqNum = document.getElementById('reqNum').value || '—';
+  const reqDesc = document.getElementById('reqDesc').value || '—';
+  const osSelected = selectedOS.join('، ') || null;
+
+  let decision, decClass, icon, responseText;
+
+  // Determine decision
+  if (score >= 75 && scores['q1'] >= 3) {
+    decision = 'إعادة استخدام / توسيع نظام قائم';
+    decClass = 'd-reuse';
+    icon = '♻️';
+    responseText = buildResponse('reuse', reqName, reqDept, reqNum, score, osSelected, reqDesc);
+  } else if (score >= 60 && osSelected) {
+    decision = 'الاستفادة من حل مفتوح المصدر';
+    decClass = 'd-open';
+    icon = '🔓';
+    responseText = buildResponse('open', reqName, reqDept, reqNum, score, osSelected, reqDesc);
+  } else if (score >= 55) {
+    decision = 'الشراء التجاري بشروط';
+    decClass = 'd-buy';
+    icon = '🛒';
+    responseText = buildResponse('buy', reqName, reqDept, reqNum, score, osSelected, reqDesc);
+  } else {
+    decision = 'رفض الطلب / إعادة الدراسة';
+    decClass = 'd-reject';
+    icon = '⛔';
+    responseText = buildResponse('reject', reqName, reqDept, reqNum, score, osSelected, reqDesc);
+  }
+
+  document.getElementById('decisionResult').innerHTML = `
+    <div class="decision-banner ${decClass}">
+      <div class="decision-type">${icon} قرار البنية المؤسسية</div>
+      <div class="decision-headline">${decision}</div>
+      <div class="decision-desc">
+        النتيجة الإجمالية للتقييم: <strong>${score}/١٠٠</strong>
+        ${osSelected ? ` · الحلول المقترحة: <strong>${osSelected}</strong>` : ''}
+      </div>
+    </div>`;
+
+  document.getElementById('responseTemplate').innerHTML = `
+    <div class="response-box">
+      <div class="response-box-header">
+        <div class="response-box-label">📄 مسودة الرد الرسمي</div>
+        <button class="copy-btn" onclick="copyResponse()">نسخ النص</button>
+      </div>
+      <div class="response-text" id="responseContent">${responseText}</div>
+    </div>`;
+}
+
+function buildResponse(type, name, dept, num, score, os, desc) {
+  const date = new Date().toLocaleDateString('ar-SA-u-ca-islamic', { year: 'numeric', month: 'long', day: 'numeric' });
+
+  const headers = {
+    reuse: `بعد مراجعة الطلب الوارد من ${dept} بشأن توفير حل تقني لـ "${name}" (مرجع: ${num})، واستناداً إلى منهجية تقييم طلبات الحلول التقنية المعتمدة في إطار البنية المؤسسية (EA)، وبعد تطبيق نموذج التقييم الفني المرجَّح الذي أسفر عن نتيجة ${score}/100:
+
+يُفيدكم فريق البنية المؤسسية بأن هذا الطلب يمكن تلبيته من خلال توسيع أو تحسين نظام قائم ضمن المحفظة التقنية للمؤسسة، وذلك تطبيقاً لمبدأ "إعادة الاستخدام أولاً" (Reuse First Principle).
+
+الإجراء المقترح:
+— تكليف فريق الأنظمة بدراسة إمكانية توسيع النظام الحالي لتغطية الاحتياج الموثق
+— تقديم تقرير feasibility خلال ١٥ يوم عمل
+— في حال تعذّر التوسيع، يُعاد تقديم الطلب مرفقاً بنتائج الفحص`,
+
+    open: `بعد مراجعة الطلب الوارد من ${dept} بشأن توفير حل تقني لـ "${name}" (مرجع: ${num})، واستناداً إلى منهجية تقييم طلبات الحلول التقنية المعتمدة وإطار البنية المؤسسية، وبعد مراجعة منصة هيئة الحكومة الرقمية للبرمجيات الحكومية (oss.dga.gov.sa) استناداً لقرار مجلس الوزراء رقم (14)، وبناءً على نتيجة التقييم ${score}/100:
+
+يُفيدكم فريق البنية المؤسسية بالموافقة المبدئية على هذا الطلب مع التوصية بالاستفادة من الحل التالي المسجل في منصة الهيئة:
+
+✦ الحل المقترح: ${os}
+
+مزايا هذا التوجه:
+— صفر رسوم ترخيص — يخفض التكلفة الإجمالية للملكية (TCO)
+— مسجل رسمياً في منصة هيئة الحكومة الرقمية (oss.dga.gov.sa)
+— يتوافق مع قرار مجلس الوزراء رقم (14) بشأن البرمجيات الحكومية الحرة
+— مرونة في التخصيص والتكامل مع الأنظمة المؤسسية القائمة
+
+الخطوات المطلوبة من الجهة الطالبة:
+١. إعداد وثيقة متطلبات تفصيلية (Business Requirements Document)
+٢. التنسيق مع فريق الأمن لمراجعة الامتثال (NCA Baseline / NDMO)
+٣. الرجوع لصفحة المنتج على المنصة للاطلاع على متطلبات التشغيل والترخيص
+٤. تقديم خطة التنفيذ وجدول التشغيل التجريبي (Pilot Plan)`,
+
+    buy: `بعد مراجعة الطلب الوارد من ${dept} بشأن توفير حل تقني لـ "${name}" (مرجع: ${num})، وبعد تطبيق نموذج التقييم الفني الذي أسفر عن نتيجة ${score}/100:
+
+يُفيدكم فريق البنية المؤسسية بالموافقة المشروطة على المضي في الحصول على حل تجاري، مع اشتراط استيفاء المتطلبات التالية قبل بدء أي إجراء شراء:
+
+الشروط الإلزامية:
+✦ تقديم RFP يتضمن متطلبات التكامل مع البنية المؤسسية الحالية
+✦ اشتراط دعم Open APIs / REST في مواصفات المنافسة
+✦ الحصول على تقرير امتثال أمني (NCA Baseline) من المورد
+✦ إثبات عدم توافر بديل مفتوح المصدر يلبي ٨٠٪ من المتطلبات
+✦ اشتراط حوكمة البيانات: تخزين البيانات داخل المملكة
+
+يُرجى إعادة تقديم الطلب مستوفياً هذه الشروط لاستكمال مراجعة البنية المؤسسية.`,
+
+    reject: `بعد مراجعة الطلب الوارد من ${dept} بشأن توفير حل تقني لـ "${name}" (مرجع: ${num})، وتطبيق منهجية التقييم المعتمدة على مبادئ البنية المؤسسية، أسفر التقييم الفني المرجَّح عن نتيجة ${score}/100.
+
+لم يُستوفَ الحد الأدنى للموافقة (٥٥/١٠٠). وعليه، يُوصي فريق البنية المؤسسية بعدم المضي في هذا الطلب بصيغته الحالية.
+
+أسباب القرار:
+— ضعف الموائمة مع خريطة الأنظمة المؤسسية الحالية
+— اتساع في تعريف نطاق الحل أو غياب متطلبات وظيفية واضحة
+— إمكانية تلبية الاحتياج من خلال تحسين نظام قائم
+
+للطعن في هذا القرار أو إعادة التقديم:
+١. إعداد وثيقة BRD كاملة تشمل User Stories
+٢. إرفاق دراسة feasibility مقارنة (Build / Buy / Reuse)
+٣. التنسيق مع فريق EA لجلسة Pre-Assessment قبل إعادة التقديم`
+  };
+
+  return headers[type];
+}
+
+function copyResponse() {
+  const el = document.getElementById('responseContent');
+  if (!el) return;
+  navigator.clipboard.writeText(el.textContent).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    if (btn) { btn.textContent = '✓ تم النسخ'; setTimeout(() => btn.textContent = 'نسخ النص', 2000); }
+  });
+}
+
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+}
+
+function resetAll() {
+  scores = {};
+  selectedOS = [];
+  document.getElementById('reqNum').value = '';
+  document.getElementById('reqDept').value = '';
+  document.getElementById('reqName').value = '';
+  document.getElementById('reqDesc').value = '';
+  document.getElementById('reqCost').value = '';
+  document.getElementById('reqPurpose').value = '';
+  document.getElementById('reqDomain').value = '';
+  document.getElementById('reqUrgency').value = '';
+  document.querySelectorAll('.check-item').forEach(el => el.classList.remove('checked'));
+  buildScoreQuestions();
+  filterOS();
+  goToPhase(1);
+}
+
+// ─── BOOTSTRAP ────────────────────────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>
